@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: sara-missoes
+    runtime: static
+    buildCommand: node build.mjs
+    staticPublishPath: ./public
+    headers:
+      - path: /*
+        name: Content-Security-Policy
+        value: "default-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com https://api.frankfurter.dev; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'none'"
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: no-referrer
+      - path: /*
+        name: Permissions-Policy
+        value: "camera=(), microphone=(), geolocation=()"
+      - path: /img/*
+        name: Cache-Control
+        value: "public, max-age=604800"

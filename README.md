@@ -1,0 +1,78 @@
+# Sara · fé, formação e missão
+
+A carta bilíngue fica em public/index.html. Edite os textos em português e dados bancários nesse arquivo e a tradução inglesa em public/site.js. O comando node build.mjs verifica os arquivos sem reescrever o conteúdo.
+
+## Visualizar
+
+Na pasta do projeto, com Node.js 20 ou superior, execute `node preview.mjs` e acesse http://127.0.0.1:4173/. Pare com Ctrl+C. O servidor de prévia só atende o próprio computador.
+
+## WhatsApp
+
+Em public/config.js, preencha window.SARA_WHATSAPP com o número público da Sara incluindo país e DDD, apenas dígitos. Enquanto estiver vazio, o botão mostra Em breve. A mensagem acompanha o idioma escolhido e o visitante decide se quer enviá-la. Nenhum dado do formulário é incluído na conversa.
+
+## Valores em inglês
+
+A versão em inglês mostra equivalentes em USD ao lado dos valores originais em BRL. A consulta HTTPS ao Frankfurter usa a referência do BCE e não inclui dados do formulário. Se falhar, uma referência local datada pode ser usada por até sete dias. Sem referência recente, o site mantém BRL. O campo do formulário e a planilha usam sempre reais.
+
+## Link Pix
+
+Em public/config.js, preencha window.SARA_PIX_URL com o link público HTTPS de pagamento fornecido pelo banco da Sara. Use uma URL reutilizável e confira o beneficiário antes da publicação. Não use uma chave Pix ou o código Pix Copia e Cola nesse campo. Sem URL válida o botão permanece visível e desativado com o aviso Em breve. O link abre em outra aba e não registra pagamentos na planilha.
+
+## Conectar o Google
+
+1. Entre em [Apps Script](https://script.google.com/) com a conta que deve controlar a planilha. Crie um projeto independente e substitua o conteúdo de Código.gs pelo conteúdo de google/Code.gs.
+2. Se a conta for da Sara, mantenha DESTINATARIO vazio para usar o e-mail dela. Caso contrário, informe o endereço correto entre as aspas no projeto do Google. Evite salvar esse endereço no repositório. Salve, selecione a função configurar, execute e autorize o acesso. Confira no registro da execução o destinatário e o link da planilha. Rodar configurar de novo no mesmo projeto reutiliza a planilha.
+3. Em **Implantar → Nova implantação → Aplicativo da Web**, escolha executar como você e acesso para **Qualquer pessoa**, inclusive visitantes sem login. Se a organização impedir acesso anônimo, a integração pública não funcionará nessa conta. Copie a URL terminada em /exec. Para atualizar o código depois, edite a implantação existente e selecione uma nova versão.
+4. Cole a URL em public/config.js entre as aspas de window.SARA_SCRIPT. A URL é pública. Não insira tokens, senhas ou credenciais no site. O formulário fica desabilitado até a configuração. A prévia local também usa o serviço real depois disso.
+5. Abra /#partner em janela privada e envie um registro de teste. Confira a confirmação, a linha na aba Apoios e o recebimento pela Sara. Teste também a versão em inglês pelo seletor EN após um minuto. Exclua os registros de teste. Não execute doPost pelo editor, pois ele espera uma requisição HTTP.
+
+O formulário registra intenções de apoio, sem processar pagamentos. A confirmação indica gravação na planilha. A coluna K mostra o resultado da tentativa de envio de e-mail. Confira avisos pendentes ou com falha manualmente. A coluna L serve para controle de acompanhamento. A coluna M guarda o telefone opcional com código internacional e a N guarda a sigla do país do número. Ambos aparecem no aviso por e-mail. A formatação e validação usam libphonenumber-js 1.13.18 localmente (licença em public/vendor/LICENSE). Em uma implantação anterior, atualize o código, rode configurar novamente e publique a nova versão. Preserve a aba e as colunas originais. Compartilhe a planilha somente com quem precisa dos dados.
+
+A proteção contra abuso inclui validação, campo oculto, bloqueio de gravações simultâneas e limites temporários em cache por e-mail e volume geral. Esses limites são aproximados e não impedem todo spam. A mesma tentativa com os mesmos campos na página aberta reutiliza o protocolo. Recarregar a página cria uma nova tentativa. Monitore as cotas do Google e a planilha.
+
+## Publicar na Render como Static Site
+
+[Abra o painel da Render](https://dashboard.render.com/) e escolha **New → Static Site**. Conecte o repositório do projeto. A tabela pressupõe que `build.mjs`, `render.yaml` e a pasta `public/` estão na raiz do repositório.
+
+| Campo no painel | O que preencher |
+| --- | --- |
+| **Name** | `sara-missoes` ou outro nome disponível |
+| **Branch** | `main` se essa for a branch de publicação. Caso contrário, selecione a branch que contém o site |
+| **Root Directory** | Deixe em branco. Se o projeto estiver em uma subpasta do repositório, informe o caminho até a pasta que contém `build.mjs` |
+| **Build Command** | `node build.mjs` |
+| **Publish Directory** | `public` |
+| **Auto-Deploy** | `On Commit` para publicar automaticamente a cada push ou merge na branch selecionada |
+| **Environment Variables** | Nenhuma |
+| **Redirects/Rewrites** | Nenhuma regra. A navegação usa âncoras na mesma página |
+
+Clique em **Deploy Static Site**. O comando de build confere os arquivos locais e os links internos. A Render publica somente o conteúdo de `public/`. O projeto dispensa instalação de pacotes, porta e comando de inicialização. Se o painel pedir **Start Command**, confira se selecionou **Static Site**.
+
+### Antes de colocar o site no ar
+
+- Confirme com a Sara os dados bancários, a autorização para publicar as fotos e as contas, o e-mail de destino e o texto de consentimento. As informações em `public/` ficam acessíveis a qualquer visitante.
+- Edite [public/config.js](public/config.js) e envie as alterações para a branch escolhida. O endereço público do Google Apps Script fica em `window.SARA_SCRIPT`, com final `/exec`. O e-mail de destino fica no Google. Guarde senhas, tokens e credenciais fora do site.
+- Sem o endereço do script, o formulário fica desativado. Enquanto `window.SARA_PIX_URL` e `window.SARA_WHATSAPP` estiverem vazios, os respectivos botões mostram **Em breve**.
+
+### Cabeçalhos da configuração manual
+
+No painel do site, abra **Headers** e cadastre uma regra por linha. Copie cada valor inteiro, inclusive a política de segurança. Os endereços em `connect-src` permitem o envio ao Google e a consulta da cotação em dólar.
+
+| Path | Name | Value |
+| --- | --- | --- |
+| `/*` | `Content-Security-Policy` | `default-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com https://api.frankfurter.dev; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'none'` |
+| `/*` | `X-Content-Type-Options` | `nosniff` |
+| `/*` | `Referrer-Policy` | `no-referrer` |
+| `/*` | `Permissions-Policy` | `camera=(), microphone=(), geolocation=()` |
+| `/img/*` | `Cache-Control` | `public, max-age=604800` |
+
+### Alternativa com o arquivo render.yaml
+
+Para aplicar as configurações e os cabeçalhos de uma só vez, use **New → Blueprint** com o [render.yaml](render.yaml) na raiz do repositório. Revise o nome do serviço antes de aplicar. Escolha apenas um método para evitar criar dois sites.
+
+### Conferir a publicação
+
+1. Nos logs, procure a mensagem `Arquivos e links internos verificados.` Se o build não encontrar `build.mjs`, confira **Root Directory** e a branch. Se a página inicial retornar 404, confira **Publish Directory** e a presença de `public/index.html`.
+2. Abra a URL `.onrender.com` fornecida pela Render em janela privada e no celular. Teste `/#brasil`, `/#school`, `/#exemplo` e `/#partner`. Alterne PT/EN e confira a cotação.
+3. Com o Google configurado, envie uma intenção de apoio de teste. Confira a linha na planilha e o e-mail da Sara. Verifique se Pix e WhatsApp apontam para os destinos corretos antes de divulgar o endereço.
+
+Consulte a documentação da Render sobre [sites estáticos](https://render.com/docs/static-sites), [cabeçalhos HTTP](https://render.com/docs/static-site-headers), [deploy automático](https://render.com/docs/deploys) e [Blueprint](https://render.com/docs/blueprint-spec). Para o formulário, consulte [Aplicativos da Web](https://developers.google.com/apps-script/guides/web) e [Content Service](https://developers.google.com/apps-script/guides/content).
