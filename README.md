@@ -88,4 +88,4 @@ Consulte a documentação da Render sobre [sites estáticos](https://render.com/
 
 ## Prévias de compartilhamento
 
-Os quatro arquivos HTML indicam imagens JPEG de 1200 × 630 em public/social. As URLs externas em og:image, og:image:secure_url, twitter:image e image_src apontam para uma versão pública dos arquivos no GitHub para evitar a conversão automática em WebP. Se trocar as imagens, publique os JPEGs primeiro e atualize o identificador do commit nas URLs dos quatro HTMLs. As prévias de terceiros dependem do acesso público a esse repositório.
+Compartilhe a página inicial pelo endereço https://www.vaicomsara.site/ sem parâmetros. A primeira imagem Open Graph é a foto quadrada em public/social/sara.jpg (720 × 720). A alternativa horizontal e as imagens das páginas internas usam JPEGs de 1200 × 630 com URLs públicas do GitHub. Ao trocar os arquivos horizontais, atualize o identificador do commit nas URLs correspondentes.
