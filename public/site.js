@@ -7,7 +7,7 @@ stateLabel:"In São Paulo state",stateTitle:"Vale do Ribeira",stateText:"This is
 reachCall:"For someone to hear the Gospel in their own language, we need people willing to learn that language, listen and stay. That’s what I want to prepare for. You can pray for me and help support my year of training.",
 exampleTitle:"What could we do together?",exampleText:"If 38 people each gave R$100 a month, they would cover the R$3,800 monthly installment. Over ten months, that adds up to R$38,000. The R$10,000 deposit is separate.",exampleNote:"This is an example. Gifts of any size are welcome.",
 countryLabel:"Phone country",phoneLabel:"Phone number (optional)",
-whatsapp:"Chat on WhatsApp",pix:"Give via Pix",soon:"Coming soon",
+whatsapp:"Chat on WhatsApp",pix:"Give via Pix",pixKeyLabel:"Pix key (phone)",copyPixKey:"Copy Pix key",
 brand:"A JOURNEY OF FAITH · TRAINING · MISSION",navStory:"My story",navSchool:"The training",navPartner:"Partner with me",
 heroKicker:"A letter to my future partners",heroTitle:"The calling that brought me here.",heroText:"A journey of surrender, training, and preparation to carry the Kingdom of God wherever He sends me.",heroCta:"Discover my story",
 s1eyebrow:"01 · Where I come from",s1title:"A story that began with serving.",s1p1:"I have always believed that charity is one of the greatest virtues of a servant of God—and one of the things the world needs most. I did not learn this from a book. I learned it by serving.",s1p2:"I was about 15 when I took part in my first mission. For three years, I served as an interpreter for an American Baptist church that came to Brazil. We visited orphanages, churches, homes, and rehabilitation centers. I was a teenager lending my voice to people who had travelled far to love people they had not yet met. Without realizing it, God was also shaping something within me.",s1p3:"Years went by. I studied Law, specialized in Economic and Competition Law, and built a career of more than seven years at major companies and multinational organizations. I held specialist and leadership positions, including global roles, working with integrity, risk, and corporate responsibility across different regions of the world. It was an important journey that demanded a great deal from me, and for which I am grateful.",s1p4:"But mission was always there. For a long time, I balanced it with my career. Then I began to realize that God was leading me into a deeper surrender: not simply offering what was left over, but making my life, time, and gifts available.",
@@ -66,6 +66,23 @@ function updateWhatsApp() {
 updateWhatsApp()
 
 const pix = document.querySelector('#pix')
+const pixKey = String(window.SARA_PIX_KEY || '').trim()
+if (/^\+55\d{10,11}$/.test(pixKey)) document.querySelector('#pixKeyValue').textContent = pixKey.replace(/^\+55(\d{2})(\d{5})(\d{4})$/, '+55 $1 $2-$3')
+else document.querySelector('#pixKeyRow').hidden = document.querySelector('#copyPixKey').hidden = true
+document.querySelector('#copyPixKey').addEventListener('click', async () => {
+  const button = document.querySelector('#copyPixKey')
+  try {
+    await navigator.clipboard.writeText(pixKey)
+    button.textContent = t('✓ Chave Pix copiada','✓ Pix key copied')
+  } catch {
+    const range = document.createRange()
+    range.selectNodeContents(document.querySelector('#pixKeyValue'))
+    getSelection().removeAllRanges()
+    getSelection().addRange(range)
+    button.textContent = t('Seleção pronta para copiar','Selection ready to copy')
+  }
+  setTimeout(() => button.textContent = t('Copiar chave Pix',english.copyPixKey), 2600)
+})
 if (window.SARA_PIX_URL) {
   try {
     const url = new URL(window.SARA_PIX_URL)

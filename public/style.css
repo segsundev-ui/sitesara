@@ -139,6 +139,7 @@ h1,h2{text-wrap:balance}
 #pix{width:100%;background:var(--green);color:#fff;padding:14px;margin:0 0 18px}
 #pix span:last-child{font-size:18px;line-height:1}
 button.submit.copybtn{background:transparent;color:var(--green);border:1px solid var(--green);padding:13px 10px}
+#copyPixKey{background:transparent;color:var(--green);border:1px solid var(--green);padding:13px 10px}
 button.submit.copybtn:before{content:"";width:10px;height:13px;border:1.5px solid;border-radius:2px;box-shadow:-4px 4px 0 -1px var(--cream),-4px 4px 0 0 currentColor;margin-bottom:4px}
 button.submit:disabled{cursor:default}
 form[aria-busy] button:after{content:"";width:13px;height:13px;border:2px solid #fff6;border-top-color:white;border-radius:50%}
@@ -178,8 +179,7 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--green);outlin
 }
 
 #pix[aria-disabled]{cursor:default;background:#324e45;gap:10px;flex-wrap:wrap;padding:14px 8px}
-#pix .soon{font:600 10px/1.4 Arial,sans-serif;letter-spacing:.04em;text-transform:none;border:1px solid #c7a76c99;color:#ffe6b5;padding:3px 7px;border-radius:4px}
-#pix[href] .soon,#pix[aria-disabled] .out{display:none}
+#pix[aria-disabled] .out{display:none}
 @media(max-width:480px){
   .bank-row{flex-direction:row}
   .bank-row strong{margin-left:auto;text-align:right}
@@ -189,8 +189,6 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--green);outlin
 
 #whatsapp{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;min-height:50px;padding:13px 10px;border:1px solid var(--green);border-radius:4px;color:var(--green);font:700 14px/1.45 Arial,sans-serif;text-decoration:none;transition:background-color .2s,transform .2s,color .2s}
 #whatsapp[aria-disabled]{border-color:#a8b7ac;cursor:default}
-#whatsapp .soon{border:1px solid #ac9466;color:#785823;border-radius:4px;font-size:11px;padding:2px 7px}
-#whatsapp[href] .soon{display:none}
 #whatsapp[href]:hover{background:var(--green);color:white}
 #whatsapp[href]:active{transform:scale(.98)}
 .bank-group:last-child .bank-row:nth-last-child(2) strong{margin-left:0}

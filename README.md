@@ -16,7 +16,7 @@ A versão em inglês mostra equivalentes em USD ao lado dos valores originais em
 
 ## Link Pix
 
-Em public/config.js, preencha window.SARA_PIX_URL com o link público HTTPS de pagamento fornecido pelo banco da Sara. Use uma URL reutilizável e confira o beneficiário antes da publicação. Não use uma chave Pix ou o código Pix Copia e Cola nesse campo. Sem URL válida o botão permanece visível e desativado com o aviso Em breve. O link abre em outra aba e não registra pagamentos na planilha.
+Em public/config.js, window.SARA_PIX_KEY exibe a chave Pix de telefone e permite copiá-la. Preencha window.SARA_PIX_URL com o link público HTTPS de pagamento fornecido pelo banco da Sara para habilitar o botão de pagamento. Use uma URL reutilizável e confira o beneficiário antes da publicação. Não use uma chave Pix ou o código Pix Copia e Cola nesse campo. Sem URL válida o botão permanece visível e desativado com o aviso Em breve. O link abre em outra aba e não registra pagamentos na planilha.
 
 ## Conectar o Google
 
