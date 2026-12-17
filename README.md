@@ -85,3 +85,7 @@ Para aplicar as configurações e os cabeçalhos de uma só vez, use **New → B
 3. Com o Google configurado, envie uma intenção de apoio de teste. Confira a linha na planilha e o e-mail da Sara. Verifique se Pix e WhatsApp apontam para os destinos corretos antes de divulgar o endereço.
 
 Consulte a documentação da Render sobre [sites estáticos](https://render.com/docs/static-sites), [cabeçalhos HTTP](https://render.com/docs/static-site-headers), [deploy automático](https://render.com/docs/deploys) e [Blueprint](https://render.com/docs/blueprint-spec). Para o formulário, consulte [Aplicativos da Web](https://developers.google.com/apps-script/guides/web) e [Content Service](https://developers.google.com/apps-script/guides/content).
+
+## Prévias de compartilhamento
+
+Os quatro arquivos HTML indicam imagens JPEG de 1200 × 630 em public/social. As URLs externas em og:image, og:image:secure_url, twitter:image e image_src apontam para uma versão pública dos arquivos no GitHub para evitar a conversão automática em WebP. Se trocar as imagens, publique os JPEGs primeiro e atualize o identificador do commit nas URLs dos quatro HTMLs. As prévias de terceiros dependem do acesso público a esse repositório.

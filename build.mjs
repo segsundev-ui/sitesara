@@ -3,11 +3,12 @@ const pages = ['/', '/historia/', '/missoes/', '/formacao/']
 const html = new Map(pages.map(path=>[path, readFileSync('public'+path+'index.html','utf8')]))
 for (const [path, page] of html) {
   const image = page.match(/property="og:image" content="([^"]+)"/)?.[1]
-  if (!image?.startsWith('https://www.vaicomsara.site/social/') ||
+  if (!image?.startsWith('https://raw.githubusercontent.com/segsundev-ui/sitesara/') ||
+      !page.slice(0,900).includes('property="og:image" content="'+image+'"') ||
       !page.includes('name="twitter:image" content="'+image+'"')) {
     throw Error('Confira a prévia de compartilhamento de '+path)
   }
-  accessSync('public'+new URL(image).pathname)
+  accessSync('public/social/'+new URL(image).pathname.split('/').pop())
   for (const [,url] of page.matchAll(/(?:src|href|srcset)="([^ "]+)[" ]/g)) {
     const target = new URL(url, 'https://local.test'+path)
     if (target.hostname !== 'local.test') continue

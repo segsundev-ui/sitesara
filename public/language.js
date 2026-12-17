@@ -41,6 +41,7 @@ const fields = [...document.querySelectorAll('[data-i18n],[data-ph]')].map(el =>
 const alts = ['Sara reading a letter','Praying during a mission visit','Sara with a family during a visit','Mission team','Volunteers at Associação Esperança e Vida','Sara singing and playing guitar','Sara at Dunamis Farm','Community at Dunamis Farm']
 const photos = [...document.images].map(el=>({el,pt:el.alt}))
 const title=document.title
+const pageHeading=document.querySelector('h1')?.textContent
 document.querySelectorAll('.lang button').forEach(btn => btn.onclick = () => {
   if (btn.classList.contains('active')) return
   const anchor = document.elementFromPoint(innerWidth/2, Math.max(130,innerHeight*.42))?.closest('p,h2,.cost-card,.bank,.formbox,section')
@@ -48,7 +49,7 @@ document.querySelectorAll('.lang button').forEach(btn => btn.onclick = () => {
   en = btn.id === 'enBtn'
   document.documentElement.lang = t('pt-BR','en')
   document.title = t(title,document.body.dataset.title || 'A journey of faith, training and mission | Sara')
-  if (document.body.dataset.title) document.querySelector('h1').textContent = document.title.split(' | ')[0]
+  if (document.body.dataset.title) document.querySelector('h1').textContent = t(pageHeading,document.body.dataset.title.split(' | ')[0])
   const url = new URL(location.href)
   if (en) url.searchParams.set('lang','en')
   else url.searchParams.delete('lang')
