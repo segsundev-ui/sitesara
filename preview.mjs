@@ -1,7 +1,7 @@
 import http from 'node:http'
 import {readFile} from 'node:fs/promises'
 import {extname} from 'node:path'
-const types={'.html':'text/html; charset=utf-8','.svg':'image/svg+xml','.js':'text/javascript; charset=utf-8','.css':'text/css','.webp':'image/webp','.woff2':'font/woff2'}
+const types={'.html':'text/html; charset=utf-8','.svg':'image/svg+xml','.js':'text/javascript; charset=utf-8','.css':'text/css','.jpg':'image/jpeg','.webp':'image/webp','.woff2':'font/woff2'}
 http.createServer(async(req,res)=>{
   let path=req.url.split('?')[0]
   if (!/^\/[a-z0-9/.-]*$/i.test(path)||path.includes('..')||!['GET','HEAD'].includes(req.method)) return res.writeHead(400).end()
