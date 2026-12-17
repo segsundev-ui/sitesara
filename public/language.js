@@ -1,12 +1,13 @@
 'use strict'
 const english = {
-backHome:"Back to the homepage",give:"I’d like to give",readStory:"Read my story",readSchool:"Explore the four stages",
+backHome:"Back to the homepage",give:"I’d like to give",readStory:"Read my story",readSchool:"View the full program",
 storyShort:"I was 15 when I served as an interpreter on my first mission. Years later, I left my legal career to train for ministry. I want to be ready to serve wherever God sends me.",
-missionsLabel:"02 · Missions in Brazil",missionsTitle:"Where I learned to serve.",
+missionsLabel:"02 · Missions in Brazil",missionsTitle:"My journey in missions",readMission:"Read story",readPhoto:"My story",readTraining:"See training",
 valeShort:"I visited families, brought food and prayed with them.",
 marajoShort:"In Portel, I helped the medical and dental teams.",
 campinasShort:"I volunteered weekly at the Associação Esperança e Vida charity shop.",
-trainingLabel:"03 · My training",schoolShort:"I’ll spend a year at Dunamis Farm in Vale do Ribeira, studying the Bible and learning to serve across cultures. I’ll be studying full time.",
+trainingLabel:"03 · My training",schoolShort:"At Dunamis Farm in Vale do Ribeira, I’ll spend a year working through four stages of training.",
+stepFoundations:"Foundations of faith",stepMissions:"Cross-cultural missions",stepBible:"Bible immersion",stepLeadership:"Leadership and worldview",
 supportCall:"You can pray for me and help support my year of training.",
 worldBrief:"Dunamis estimates that more than 3.39 billion people have yet to hear about Jesus.",
 brazilBrief:"YWAM highlights eight contexts where distance or language can make the Gospel harder to access.",
