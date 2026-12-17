@@ -371,3 +371,62 @@ html[lang=en] .cost .big{font-size:clamp(26px,4.3vw,55px)}
 
 
 html[lang=en] .equation{font-size:clamp(16px,5.65vw,43px)}
+
+/* Resumos da carta */
+.brief,.journeys,.chapter-end{padding:clamp(46px,6vw,86px) 7%}
+.brief{display:grid;grid-template-columns: .94fr 1.06fr;align-items:center;gap:6vw;background:var(--paper)}
+.brief .eyebrow,.journeys .eyebrow{color:#805f29}
+.brief .lead{font-size:clamp(18px,1.55vw,22px);line-height:1.56}
+.brief h2,.journeys h2{font-size:clamp(34px,3.6vw,52px);color:var(--green)}
+.training{background:#e9e5da}
+.preview-photo,.journey-list a>div{display:block;position:relative;overflow:hidden;background:#e9e5da}
+.preview-photo img,.journey-list img{width:100%;height:auto;display:block;transition:transform .65s ease}
+.brief:not(.training) .preview-photo img{height:auto;max-height:none;aspect-ratio:1.28;object-position:50% 67%}
+.preview-photo span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.preview-photo:after,.journey-list a>div:after{content:"↗";position:absolute;right:12px;bottom:12px;width:38px;height:38px;background:var(--paper);color:var(--green);border-radius:50%;display:grid;place-items:center;font:21px Arial}
+.brief-actions,.call-row,.chapter-end{display:flex;align-items:center;flex-wrap:wrap;gap:18px 28px}
+.brief-actions{margin-top:24px}
+.readmore,.back{display:inline-flex;align-items:center;gap:10px;font:600 14px/1.4 Arial,sans-serif;color:var(--green);text-decoration:underline;text-underline-offset:5px;min-height:44px}
+.readmore:after{content:"↗";font-size:18px}
+.give{display:inline-flex;align-items:center;justify-content:center;gap:14px;padding:15px 22px;min-height:49px;background:var(--green);color:white;border-radius:4px;text-decoration:none;font:700 12px/1.35 Arial,sans-serif;letter-spacing:.085em;text-transform:uppercase;transition:transform .2s,background-color .2s}
+.give:after{content:"→";font-size:18px;line-height:1}
+.give:hover{background:var(--green2);transform:translateY(-2px)}
+.give:active{transform:scale(.98)}
+.call-row{margin-top:clamp(28px,4vw,54px);justify-content:space-between}
+.call-row .mission-call{margin:0;flex:1 1 360px;max-width:42ch}
+.call-row .give{background:#e6c789;color:#102a24}
+.call-row .give:hover{background:var(--paper)}
+.journey-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.6vw,38px);margin-top:32px}
+.journey-list a{text-decoration:none}
+.journey-list a img{aspect-ratio:4/3;height:auto}
+.journey-list h3{margin:18px 0 6px;color:var(--green)}
+.journey-list p{font-size:17px;line-height:1.5;margin:0}
+@media(hover:hover){
+ .preview-photo:hover img,.journey-list a:hover img{transform:scale(1.035)}
+ .readmore:hover,.journey-list a:hover h3{color:#805f29}
+}
+.detail .top>div:first-child a{color:inherit;text-decoration:none}
+.chapter-head{max-width:1440px;margin:auto;padding:28px 7% 38px}
+.chapter-head h1{color:var(--green);font-size:clamp(42px,5vw,72px);margin:12px 0 0}
+.back:before{content:"←";font-size:19px}
+.chapter-end{justify-content:space-between;background:#e9e5da;padding-block:34px}
+.detail .intro{border-top:1px solid var(--line)}
+.detail .intro,.detail .school,.detail .story{padding-block:clamp(34px,5vw,78px)}
+@media(max-width:800px){
+ .brief,.journeys,.chapter-end{padding-inline:6%}
+ .brief{grid-template-columns:1fr;gap:25px}
+ .brief .preview-photo{order:-1}
+ .brief:not(.training) .preview-photo img{aspect-ratio:1.55;object-position:center 67%}
+ .journey-list{grid-template-columns:1fr;gap:24px;margin-top:24px}
+ .journey-list a{display:grid;grid-template-columns:38% 1fr;align-items:center;column-gap:18px}
+ .journey-list a>div{grid-row:1/3}
+ .journey-list a>div:after{display:none}
+ .journey-list h3{font-size:clamp(21px,4vw,28px);align-self:end;margin:0 0 6px}
+ .journey-list h3:after{content:" ↗";font:16px Arial;color:#805f29}
+ .journey-list p{align-self:start;font-size:16px;line-height:1.4}
+ .brief-actions{margin-top:12px;gap:8px 24px}.brief-actions .give{order:-1}.brief-actions .readmore{margin:auto}
+ .call-row .give,.brief-actions .give{width:100%}
+ .chapter-head{padding:12px 6% 26px}
+ .chapter-end{padding-block:24px}
+}
+@media(max-width:420px){.journey-list a{column-gap:13px}.journey-list p{font-size:15px}}

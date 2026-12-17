@@ -1,6 +1,6 @@
 # Sara · fé, formação e missão
 
-A carta bilíngue fica em public/index.html. Edite os textos em português e dados bancários nesse arquivo e a tradução inglesa em public/site.js. O comando node build.mjs verifica os arquivos sem reescrever o conteúdo.
+A página inicial fica em `public/index.html`. Os textos completos estão em `public/historia/index.html`, `public/missoes/index.html` e `public/formacao/index.html`. Edite os textos em português nos arquivos HTML e as traduções em `public/language.js`. O parâmetro `?lang=en` abre a versão inglesa. O comando `node build.mjs` verifica os arquivos e os links internos sem reescrever o conteúdo.
 
 ## Visualizar
 
@@ -52,7 +52,7 @@ A proteção contra abuso inclui validação, campo oculto, bloqueio de gravaç�
 | **Publish Directory** | `public` |
 | **Auto-Deploy** | `On Commit` para publicar automaticamente a cada push ou merge na branch selecionada |
 | **Environment Variables** | Nenhuma |
-| **Redirects/Rewrites** | Nenhuma regra. A navegação usa âncoras na mesma página |
+| **Redirects/Rewrites** | Nenhuma regra. Cada página tem seu próprio index.html |
 
 Clique em **Deploy Static Site**. O comando de build confere os arquivos locais e os links internos. A Render publica somente o conteúdo de `public/`. O projeto dispensa instalação de pacotes, porta e comando de inicialização. Se o painel pedir **Start Command**, confira se selecionou **Static Site**.
 
@@ -81,7 +81,7 @@ Para aplicar as configurações e os cabeçalhos de uma só vez, use **New → B
 ### Conferir a publicação
 
 1. Nos logs, procure a mensagem `Arquivos e links internos verificados.` Se o build não encontrar `build.mjs`, confira **Root Directory** e a branch. Se a página inicial retornar 404, confira **Publish Directory** e a presença de `public/index.html`.
-2. Abra a URL `.onrender.com` fornecida pela Render em janela privada e no celular. Teste `/#brasil`, `/#school`, `/#exemplo` e `/#partner`. Alterne PT/EN e confira a cotação.
+2. Abra a URL `.onrender.com` fornecida pela Render em janela privada e no celular. Teste `/historia/`, `/missoes/#marajo`, `/formacao/`, `/#brasil`, `/#school`, `/#exemplo` e `/#partner`. Alterne PT/EN e confira a cotação.
 3. Com o Google configurado, envie uma intenção de apoio de teste. Confira a linha na planilha e o e-mail da Sara. Verifique se Pix e WhatsApp apontam para os destinos corretos antes de divulgar o endereço.
 
 Consulte a documentação da Render sobre [sites estáticos](https://render.com/docs/static-sites), [cabeçalhos HTTP](https://render.com/docs/static-site-headers), [deploy automático](https://render.com/docs/deploys) e [Blueprint](https://render.com/docs/blueprint-spec). Para o formulário, consulte [Aplicativos da Web](https://developers.google.com/apps-script/guides/web) e [Content Service](https://developers.google.com/apps-script/guides/content).
