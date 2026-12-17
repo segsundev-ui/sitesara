@@ -32,11 +32,21 @@ const showCurrency = (() => {
       quote.textContent = convert ? 'US$1 = R$ '+reference.rate.toFixed(4)+' · '+asOf()+' · European Central Bank via Frankfurter. USD amounts are estimates. Your bank’s rate and fees may vary.' :
         loading ? 'Checking the USD exchange rate…' : 'A recent exchange rate is unavailable. All amounts are in Brazilian reais.'
     }
+    const gift = program[1] / 38
+    const monthly = convert ? program[1] / reference.rate : program[1]
+    const sum = document.getElementById('giftSum')
+    document.getElementById('giftAmount').textContent = convert ? usd(gift) : 'R$\u00a0' + gift
+    document.getElementById('giftResult').textContent = convert ? '≈ US$' : '= R$\u00a0'
+    sum.dataset.count = String(monthly)
+    sum.dataset.digits = convert ? '2' : '0'
+    sum.textContent = convert ? dollars.format(monthly) : monthly.toLocaleString(enabled ? 'en-US' : 'pt-BR')
     if (enabled) {
-      const gift = program[1] / 38
-      const example = document.querySelector('[data-i18n="exampleText"]')
-      const estimate = convert ? ' (about ' + usd(gift) + ')' : ''
-      example.textContent = 'If 38 people each gave R$' + gift + estimate + ' a month, they would cover the R$3,800 monthly installment. Over ten months, that adds up to R$38,000. The R$10,000 deposit is separate.'
+      const money = value => convert ? usd(value) : 'R$' + value.toLocaleString('en-US')
+      const estimate = convert ? 'about ' : ''
+      document.querySelector('[data-i18n="exampleText"]').textContent =
+        'With 38 people giving ' + estimate + money(gift) + ' each month, we could cover the monthly installment of ' +
+        money(program[1]) + '. Over ten months, that adds up to ' + money(program[1] * 10) +
+        '. The ' + money(program[0]) + ' deposit is separate.'
     }
     cards.forEach((card,i)=>{
       const original = card.querySelector('.original')

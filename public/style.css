@@ -371,3 +371,5 @@ html[lang=en] .cost .big{font-size:clamp(26px,4.3vw,55px)}
 @media(max-width:400px){.equation{font-size:5.9vw}}
 @media(min-width:801px) and (max-width:1050px){.cost .big{font-size:4.6vw}}
 
+
+html[lang=en] .equation{font-size:clamp(16px,5.65vw,43px)}

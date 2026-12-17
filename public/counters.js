@@ -14,7 +14,7 @@
 
   function start(el,now) {
     const total = Number(el.dataset.count)
-    const decimal = !Number.isInteger(total)
+    const decimal = el.dataset.digits === '2' || !Number.isInteger(total)
     const steps = decimal ? Math.round(total * 100) : total
     const equation = el.closest('.equation')
     const duration = equation ? 1550 : decimal ? 1900 : 1450
@@ -29,7 +29,8 @@
       const progress = Math.max(0,(now - begin) / duration)
       if (progress >= 1 || motion.matches) return finish(el)
       const eased = 1 - Math.pow(1 - progress, total === 8 ? 1.35 : 2.3)
-      // Na conta de apoio, cada pessoa acrescenta exatamente R$ 100.
+      // Uma nova cotação pode chegar durante a contagem.
+      if (Number(el.dataset.count) !== total) return finish(el)
       const value = equation ? Math.round(38 * eased) * (total / 38) :
         Math.round(steps * eased) / (decimal ? 100 : 1)
       if (previous !== value) {

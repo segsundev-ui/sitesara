@@ -2,7 +2,7 @@
 const english = {
 reachLabel:"The urgency of missions",reachTitle:"Who is still waiting to hear the Gospel?",
 worldLabel:"Worldwide",worldNumber:"3.39",worldUnit:"billion",worldText:"Dunamis estimates that more than 3.39 billion people have yet to hear about Jesus. Many still don’t have a Bible in the language they speak at home.",
-brazilLabel:"In Brazil",brazilUnit:"contexts",monthlySum:"3,800",brazilText:"YWAM Brazil highlights eight contexts where access to the Gospel can be difficult. A riverside family may face a long journey. A Deaf person may need someone to share the message in Brazilian Sign Language.",
+brazilLabel:"In Brazil",brazilUnit:"contexts",brazilText:"YWAM Brazil highlights eight contexts where access to the Gospel can be difficult. A riverside family may face a long journey. A Deaf person may need someone to share the message in Brazilian Sign Language.",
 stateLabel:"In São Paulo state",stateTitle:"Vale do Ribeira",stateText:"This is where I visited families, prayed with them and helped bring food. It’s also where I’ll spend a year at Dunamis Farm preparing to serve other communities.",
 reachCall:"For someone to hear the Gospel in their own language, we need people willing to learn that language, listen and stay. That’s what I want to prepare for. You can pray for me and help support my year of training.",
 exampleTitle:"What could we do together?",exampleText:"If 38 people each gave R$100 a month, they would cover the R$3,800 monthly installment. Over ten months, that adds up to R$38,000. The R$10,000 deposit is separate.",exampleNote:"This is an example. Gifts of any size are welcome.",
