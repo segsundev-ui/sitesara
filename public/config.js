@@ -1,5 +1,5 @@
 // Cole entre as aspas a URL pública da implantação do Google Apps Script, terminada em /exec.
-window.SARA_SCRIPT = "";
+window.SARA_SCRIPT = "https://script.google.com/macros/s/AKfycbx_Y4S9GQ1d-0QLyBTux_5_JC3k75WWLrMBAZXgUku7E8JGWXVbaxXvglPbm-F9u36HQw/exec";
 
 // Link público de pagamento Pix da Sara, fornecido pelo banco. Vazio mantém o botão desativado.
 window.SARA_PIX_URL = "";
