@@ -1,6 +1,6 @@
 'use strict'
 const english = {
-formsKicker:"A letter from Sara",formsInvite:"Walk with me.",formsIntro:"Your support helps me spend a year training for ministry at Dunamis Farm.",formsStart:"Start month (optional)",
+formsJourney:"Discover my journey",formsKicker:"A letter from Sara",formsInvite:"Walk with me.",formsIntro:"Your support helps me spend a year training for ministry at Dunamis Farm.",formsStart:"Start month (optional)",
 backHome:"Back to the homepage",give:"I’d like to give",readStory:"Read my story",readSchool:"View the full program",
 storyShort:"I was 15 when I served as an interpreter on my first mission. Years later, I left my legal career to train for ministry. I want to be ready to serve wherever God sends me.",
 missionsLabel:"02 · Missions in Brazil",missionsTitle:"My journey in missions",readMission:"Read story",readPhoto:"My story",readTraining:"See training",
