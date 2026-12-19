@@ -2,7 +2,14 @@
 let message = ['','']
 function updateStatus(...texts) {
   if (texts.length) message = texts
-  document.querySelector('[role=status]').textContent=t(...message)
+  const status = document.querySelector('[role=status]')
+  status.classList.toggle('sent',message.length === 4)
+  status.textContent = t(message[0],message[1])
+  if (message.length === 4) {
+    const title = document.createElement('strong')
+    title.textContent = status.textContent
+    status.replaceChildren(title,t(message[2],message[3]))
+  }
 }
 function updateWhatsApp() {
   const contact = document.querySelector('#whatsapp')
@@ -152,6 +159,9 @@ if (form) {
   button.disabled = !ready
   if (!ready) updateStatus('Envio ainda indisponível. A conexão com o Google está pendente.','Submission is unavailable until Google is connected.')
   let last = '', id, busy = false
+  form.addEventListener('input', () => {
+    if (form.querySelector('.sent')) updateStatus('','')
+  })
   form.onsubmit = async event => {
     event.preventDefault()
     if (!ready || busy) return
@@ -187,7 +197,10 @@ if (form) {
       form.reset()
       validatePhone()
       last = ''
-      updateStatus('Intenção registrada. Obrigada por caminhar comigo!','Your pledge was recorded. Thank you for joining me!')
+      updateStatus('Formulário enviado com sucesso!', 'Form submitted successfully!',
+        'Obrigada por caminhar comigo! Em breve, entrarei em contato com você.',
+        'Thank you for joining me on this journey! I’ll be in touch soon.')
+      form.querySelector('[role=status]').scrollIntoView({block:'center',behavior:'instant'})
     } catch {
       updateStatus('Não foi possível confirmar o registro. Tente novamente sem alterar os campos.','We couldn’t confirm your submission. Please retry without changing the fields.')
     } finally {

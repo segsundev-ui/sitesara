@@ -458,3 +458,8 @@ html[lang=en] .equation{font-size:clamp(16px,5.65vw,43px)}
  .training-steps{grid-template-columns:1fr;margin:14px 0 20px}
  .training-steps li{padding:10px 0;gap:14px;font-size:17px}
 }
+
+#form [role=status].sent{position:relative;padding:18px 16px 18px 60px;background:#eaf3ec;border-color:var(--green);font-size:15px;line-height:1.5}
+#form .sent strong{display:block;margin-bottom:4px;font: bold 20px/1.25 Georgia,serif}
+#form .sent::before{content:"";position:absolute;left:16px;top:19px;width:30px;height:30px;border-radius:50%;background:var(--green)}
+#form .sent::after{content:"";position:absolute;left:24px;top:28px;width:14px;height:8px;border:solid white;border-width:0 0 2px 2px;transform:rotate(-45deg)}
