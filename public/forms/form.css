@@ -1,0 +1,68 @@
+.pledge{background:var(--cream);--bar:68px}
+.pledge .top{display:flex;justify-content:space-between;align-items:center;height:var(--bar);padding:0 4.5vw;position:relative}
+.home-link{display:flex;align-items:center;gap:13px;text-decoration:none;font:22px Georgia,serif;letter-spacing:0;text-transform:none;min-height:44px}
+.home-link span{color:#edcf93}
+.layout{display:grid;grid-template-columns:41% minmax(0,1fr);max-width:1680px;margin:auto;min-height:calc(100svh - var(--bar));background:var(--paper)}
+.invitation{isolation:isolate;position:sticky;top:0;height:calc(100svh - var(--bar));min-height:580px;display:flex;align-items:end;background:var(--green);color:white}
+.invitation img,.invitation:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 25%;z-index:-2}
+.invitation:after{content:"";background:linear-gradient(0deg,#0b2d26 0%,rgba(10,39,32,.84) 26%,rgba(10,39,32,.04) 73%);z-index:-1}
+.letter{width:100%;padding:clamp(28px,4vw,76px)}
+.letter .eyebrow{color:#f2d493}
+.letter h2{font-size:clamp(39px,4vw,68px);margin:12px 0 16px}
+.letter p{font-size:clamp(17px,1.45vw,23px);line-height:1.48;max-width:38ch;margin-bottom:24px}
+.pledge #whatsapp{display:inline-flex;background:var(--paper);border-color:var(--paper);padding:12px 21px}
+.pledge #whatsapp[href]:hover{background:#e9d4a9;color:var(--green);border-color:#e9d4a9}
+.pledge .formbox{background:none;width:100%;max-width:785px;padding:clamp(24px,3vw,50px) clamp(30px,4.5vw,84px);align-self:center}
+.pledge h1{font-size:clamp(36px,3.45vw,56px);line-height:1.1;color:var(--green);margin:0 0 10px}
+.pledge h1+.note{font-size:14px;margin:0 0 8px}
+.pair,.pledge [role=radiogroup]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pair>div{min-width:0}
+.pledge .formbox :is(label:not(.choice),#kindLabel){margin:16px 0 6px;letter-spacing:.07em;color:var(--green)}
+.pledge .formbox :is(input:not([type=radio],[type=checkbox]),textarea,select){background:#fff;border:1px solid #cdcabc;padding:11px 12px;min-height:45px;display:block}
+.pledge .formbox input[hidden]{display:none!important}
+.pledge #phoneHint{font-size:12px;line-height:1.35}
+.pledge [role=radiogroup] label{border:1px solid #cdcabc;border-radius:4px;margin:0;padding:11px 12px;font-size:14px;line-height:1.4}
+.pledge [role=radiogroup] label:has(:checked){background:#ebf1e9;border-color:var(--green);color:var(--green);font-weight:600}
+.pledge .formbox .consent{font-size:13px;line-height:1.5;padding:0;margin:17px 0 0;color:#3c4e44}
+.pledge button.submit{margin-top:16px}
+.pledge [role=status]:empty{display:none}
+@media(max-height:780px) and (min-width:861px){
+ .pledge .formbox{padding-block:22px}
+ .pledge .formbox :is(label:not(.choice),#kindLabel){margin-top:10px}
+ .letter{padding:3vw}
+ .pledge .formbox .consent{margin-top:12px}
+ .pledge button.submit{margin-top:10px}
+}
+@media(max-width:860px){
+ .pledge{--bar:60px}
+ .layout{display:block}
+ .invitation{position:relative;min-height:0;height:auto}
+ .invitation img{width:70%;left:auto;object-position:60% 25%}
+ .invitation:after{background:linear-gradient(90deg,#173b32 30%,#173b32ed 42%,#173b32a8 58%,transparent 81%)}
+ .letter{padding:26px 6%;max-width:67%}
+ .letter h2{font-size:clamp(30px,6vw,42px);margin:0 0 9px}
+ .letter .eyebrow{display:none}
+ .letter p{font-size:16px;line-height:1.4;margin-bottom:15px}
+ .pledge #whatsapp{font-size:13px;min-height:44px;padding:9px 13px;gap:7px}
+ .pledge .formbox{padding:28px 6% 40px}
+ .pledge .top{padding-inline:6%}
+}
+@media(max-width:580px){
+ .letter{max-width:69%;padding-block:22px}
+ .letter p{font-size:15px}
+ .invitation img{width:66%;object-position:50% 17%}
+ .pledge h1{font-size:33px}
+ .pair{grid-template-columns:1fr;gap:0}
+ .pledge [role=radiogroup]{gap:8px}
+ .pledge [role=radiogroup] label{padding:10px 8px;font-size:13px;gap:6px}
+ .pledge .formbox{padding-top:24px}
+ .home-link{font-size:20px;gap:7px}
+}
+@media(max-width:365px){
+ .letter{max-width:80%}
+ .pledge [role=radiogroup]{grid-template-columns:1fr}
+ .pledge #whatsapp{font-size:12px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .letter,.pledge h1{animation:rise .55s ease-out}
+}

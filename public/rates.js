@@ -25,6 +25,7 @@ const showCurrency = (() => {
   }
   function render() {
     const convert = enabled && recent(reference)
+    if (!quote) return preview()
     quote.hidden = !enabled
     if (enabled) {
       const amount = convert ? 'approximately '+usd(48000)+' (R$ 48,000)' : 'R$ 48,000'

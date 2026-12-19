@@ -2,6 +2,10 @@
 
 A página inicial fica em `public/index.html`. Os textos completos estão em `public/historia/index.html`, `public/missoes/index.html` e `public/formacao/index.html`. Edite os textos em português nos arquivos HTML e as traduções em `public/language.js`. O parâmetro `?lang=en` abre a versão inglesa. O comando `node build.mjs` verifica os arquivos e os links internos sem reescrever o conteúdo.
 
+## Formulário para compartilhar
+
+Use [vaicomsara.site/forms/](https://www.vaicomsara.site/forms/) ou a [versão em inglês](https://www.vaicomsara.site/forms/?lang=en). O formulário da página inicial continua em `/#partner`. Os dois usam o mesmo Apps Script, as mesmas regras de validação e o mesmo número do WhatsApp em `public/config.js`. Para mudar os campos, mantenha os nomes sincronizados em `public/index.html` e `public/forms/index.html`.
+
 ## Visualizar
 
 Na pasta do projeto, com Node.js 20 ou superior, execute `node preview.mjs` e acesse http://127.0.0.1:4173/. Pare com Ctrl+C. O servidor de prévia só atende o próprio computador.

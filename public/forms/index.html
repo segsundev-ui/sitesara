@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR" prefix="og: https://ogp.me/ns#">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quero contribuir | Vai com Sara</title>
+<meta property="og:title" content="Quero contribuir | Vai com Sara">
+<meta property="og:image" content="https://www.vaicomsara.site/social/sara.jpg">
+<meta property="og:image:secure_url" content="https://www.vaicomsara.site/social/sara.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="720">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="Sara lendo uma carta">
+<meta property="og:image" content="https://raw.githubusercontent.com/segsundev-ui/sitesara/578a5e3c41ac6ba03e84d1d417afd1e2af806d71/public/social/inicio.jpg">
+<meta property="og:description" content="Apoie a formação missionária da Sara com uma contribuição única ou mensal. Preencha o formulário ou fale com ela pelo WhatsApp.">
+<meta property="og:url" content="https://www.vaicomsara.site/forms/">
+<meta property="og:type" content="website">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sara lendo uma carta">
+<meta property="og:image:secure_url" content="https://raw.githubusercontent.com/segsundev-ui/sitesara/578a5e3c41ac6ba03e84d1d417afd1e2af806d71/public/social/inicio.jpg">
+<meta property="og:site_name" content="Vai com Sara">
+<meta property="og:locale" content="pt_BR">
+<meta name="theme-color" content="#173b32">
+<link rel="icon" href="/logo.svg">
+<link rel="stylesheet" href="/style.css">
+<meta name="description" content="Apoie a formação missionária da Sara com uma contribuição única ou mensal. Preencha o formulário ou fale com ela pelo WhatsApp.">
+<link rel="canonical" href="https://www.vaicomsara.site/forms/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Quero contribuir | Vai com Sara">
+<meta name="twitter:description" content="Apoie a formação missionária da Sara com uma contribuição única ou mensal. Preencha o formulário ou fale com ela pelo WhatsApp.">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/segsundev-ui/sitesara/578a5e3c41ac6ba03e84d1d417afd1e2af806d71/public/social/inicio.jpg">
+<meta name="twitter:image:alt" content="Sara lendo uma carta">
+<link rel="image_src" href="https://www.vaicomsara.site/social/sara.jpg">
+<link rel="stylesheet" href="/forms/form.css">
+</head>
+<body class="pledge" data-title="I’d like to give | Vai com Sara">
+<header class="top">
+ <a class="home-link" href="/"><span aria-hidden="true">←</span> Vai com Sara</a>
+ <div class="lang" role="group" aria-label="Idioma / Language"><button id="ptBtn" aria-label="Português" title="Português" lang="pt-BR" class="active" aria-pressed="true" type="button"><span class="short">PT</span><span class="full">Português</span></button><button id="enBtn" aria-label="English" title="English" lang="en" aria-pressed="false" type="button"><span class="short">EN</span><span class="full">English</span></button></div>
+</header>
+<main class="layout">
+ <aside class="invitation">
+  <img src="/img/0.webp" srcset="/img/0-sm.webp 640w, /img/0.webp 1024w" sizes="(max-width:860px) 100vw, 42vw" width="1024" height="1536" data-photo="0" alt="Sara lendo uma carta" fetchpriority="high">
+  <div class="letter">
+   <div class="eyebrow" data-i18n="formsKicker">Uma carta da Sara</div>
+   <h2 data-i18n="formsInvite">Caminhe comigo.</h2>
+   <p data-i18n="formsIntro">Seu apoio me ajuda a dedicar um ano à formação missionária na Dunamis Farm.</p>
+   <a id="whatsapp" role="link" aria-disabled="true" target="_blank" rel="noopener noreferrer">
+  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M4 17a10 10 0 1 1 3.3 3L2 22Z"/><path d="M8.4 6.6c-.7 0-1.8 1.2-1.8 2.6 0 3.4 5.5 8.7 9.2 8.1 1.3-.2 2.1-1.3 2.1-2.5l-3.3-1.6-1.4 1.5a9.2 9.2 0 0 1-4-4l1.3-1.3-1.3-2.8Z" fill="currentColor" stroke="none"/></svg>
+  <span data-i18n="whatsapp">Falar pelo WhatsApp</span>
+ </a>
+  </div>
+ </aside>
+ <section class="formbox" aria-labelledby="formTitle">
+  <h1 id="formTitle">Quero contribuir</h1>
+  <p class="note" data-i18n="formNote">O envio registra sua intenção de apoio. Nenhum valor será cobrado.</p>
+  <form id="form" method="post">
+   <div class="pair">
+    <div><label for="person" data-i18n="nameLabel">Seu nome</label><input id="person" name="person" required maxlength="90" pattern=".*\S.*" autocomplete="name" placeholder="Como podemos te chamar?" data-ph="namePH"></div>
+    <div><label for="contact" data-i18n="contactLabel">Seu e-mail</label><input id="contact" name="email" type="email" autocomplete="email" required maxlength="150" pattern=".+@.+[.].+"></div>
+   </div>
+   <div class="pair">
+    <div><label for="country" data-i18n="countryLabel">País do telefone</label>
+ <select id="country" autocomplete="tel-country-code"><option value="BR">Brasil (+55)</option></select></div>
+    <div><label for="phone" data-i18n="phoneLabel">Telefone (opcional)</label>
+ <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="32" placeholder="(11) 99999-9999" aria-describedby="phoneHint">
+ <span class="note" id="phoneHint">Informe o DDD e o número do celular ou fixo.</span></div>
+   </div>
+   <div id="kindLabel" data-i18n="kindLabel">Tipo de contribuição</div><div role="radiogroup" aria-labelledby="kindLabel"><label class="choice"><input type="radio" name="kind" value="once" checked><span data-i18n="oneTime">Oferta pontual</span></label><label class="choice"><input type="radio" name="kind" value="monthly"><span data-i18n="monthly">Contribuição mensal</span></label></div>
+   <div class="pair">
+    <div><label for="amount" data-i18n="amountLabel">Valor (R$)</label><input id="amount" aria-describedby="equivalent" name="amount" maxlength="10" pattern="[0-9]{1,7}([.,][0-9]{1,2})?" inputmode="decimal" placeholder="Ex.: 200,00" data-ph="amountPH" required>
+ <div class="note" id="equivalent" hidden></div></div>
+    <div><label for="start" data-i18n="formsStart">Início previsto (opcional)</label><input id="start" type="month" name="start" maxlength="7" pattern="[0-9]{4}-(0[1-9]|1[012])" placeholder="2027-01"></div>
+   </div>
+   <label for="message" data-i18n="messageLabel">Mensagem (opcional)</label><textarea id="message" name="message" maxlength="800" rows="2" placeholder="Se quiser, deixe uma mensagem." data-ph="messagePH"></textarea>
+   <input name="website" hidden autocomplete="off" tabindex="-1">
+<label class="choice consent"><input type="checkbox" name="consent" required><span data-i18n="consent">Autorizo a Sara a receber meus dados por e-mail e guardá-los em uma planilha do Google para acompanhar meu apoio e entrar em contato comigo.</span></label>
+<button class="submit" disabled type="submit" data-i18n="submit">Enviar meu interesse</button><p class="note" role="status"></p></form>
+ </section>
+</main>
+<script src="/config.js"></script>
+<script defer src="/vendor/libphonenumber-max.js"></script>
+<script defer src="/rates.js"></script>
+<script defer src="/language.js"></script>
+<script defer src="/site.js"></script>
+</body></html>

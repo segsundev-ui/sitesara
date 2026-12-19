@@ -1,5 +1,5 @@
 import {readFileSync,accessSync} from 'node:fs'
-const pages = ['/', '/historia/', '/missoes/', '/formacao/']
+const pages = ['/', '/historia/', '/missoes/', '/formacao/', '/forms/']
 const html = new Map(pages.map(path=>[path, readFileSync('public'+path+'index.html','utf8')]))
 for (const [path, page] of html) {
   const canonical = 'https://www.vaicomsara.site'+path

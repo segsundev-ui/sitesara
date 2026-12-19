@@ -15,72 +15,76 @@ function updateWhatsApp() {
 }
 updateWhatsApp()
 
-const pix = document.querySelector('#pix')
-const pixKey = String(window.SARA_PIX_KEY || '').trim()
-if (/^\+55\d{10,11}$/.test(pixKey)) document.querySelector('#pixKeyValue').textContent = pixKey.replace(/^\+55(\d{2})(\d{5})(\d{4})$/, '+55 $1 $2-$3')
-else document.querySelector('#pixKeyRow').hidden = document.querySelector('#copyPixKey').hidden = true
-document.querySelector('#copyPixKey').addEventListener('click', async () => {
-  const button = document.querySelector('#copyPixKey')
-  try {
-    await navigator.clipboard.writeText(pixKey)
-    button.textContent = t('✓ Chave Pix copiada','✓ Pix key copied')
-  } catch {
-    const range = document.createRange()
-    range.selectNodeContents(document.querySelector('#pixKeyValue'))
-    getSelection().removeAllRanges()
-    getSelection().addRange(range)
-    button.textContent = t('Seleção pronta para copiar','Selection ready to copy')
-  }
-  setTimeout(() => button.textContent = t('Copiar chave Pix',english.copyPixKey), 2600)
-})
-if (window.SARA_PIX_URL) {
-  try {
-    const url = new URL(window.SARA_PIX_URL)
-    if (url.protocol === 'https:' && !url.username && !url.password) {
-      pix.href = url.href
-      pix.removeAttribute('aria-disabled')
-    }
-  } catch { /* Sem link válido, manter o aviso. */ }
-}
-
-const chapters = [...document.querySelectorAll('.nav a')].map(link => ({
-  link, section:document.querySelector(link.hash)
-}))
-let active, queued = false
-function markChapter() {
-  queued = false
-  const current = chapters.filter(c => c.section.getBoundingClientRect().top <= Math.max(110,innerHeight * .28)).pop()
-  if (current === active) return
-  active?.link.removeAttribute('aria-current')
-  current?.link.setAttribute('aria-current','location')
-  active = current
-}
-function scheduleChapter() {
-  if (!queued) requestAnimationFrame(markChapter)
-  queued = true
-}
-addEventListener('scroll',scheduleChapter,{passive:true})
-addEventListener('resize',scheduleChapter)
-markChapter()
-
-document.querySelectorAll('.copybtn').forEach(button => {
-  button.onclick = async () => {
-
-    const list = document.querySelector('#accounts')
-    const details = [...list.querySelectorAll('.bank-group')].map(group => [group.querySelector('.eyebrow').textContent,...[...group.querySelectorAll('.bank-row')].map(row => [...row.children].map(child => child.textContent).join(' — '))].join('\n')).join('\n\n')
+if (document.querySelector('#pix')) initHome()
+function initHome() {
+  const pix = document.querySelector('#pix')
+  const pixKey = String(window.SARA_PIX_KEY || '').trim()
+  if (/^\+55\d{10,11}$/.test(pixKey)) document.querySelector('#pixKeyValue').textContent = pixKey.replace(/^\+55(\d{2})(\d{5})(\d{4})$/, '+55 $1 $2-$3')
+  else document.querySelector('#pixKeyRow').hidden = document.querySelector('#copyPixKey').hidden = true
+  document.querySelector('#copyPixKey').addEventListener('click', async () => {
+    const button = document.querySelector('#copyPixKey')
     try {
-      await navigator.clipboard.writeText(details)
-      button.textContent = t('✓ Dados copiados','✓ Copied')
+      await navigator.clipboard.writeText(pixKey)
+      button.textContent = t('✓ Chave Pix copiada','✓ Pix key copied')
     } catch {
       const range = document.createRange()
-      range.selectNodeContents(list)
+      range.selectNodeContents(document.querySelector('#pixKeyValue'))
       getSelection().removeAllRanges()
       getSelection().addRange(range)
       button.textContent = t('Seleção pronta para copiar','Selection ready to copy')
     }
-    setTimeout(() => button.textContent = t('Copiar dados bancários',english.copyBank), 2600)
+    setTimeout(() => button.textContent = t('Copiar chave Pix',english.copyPixKey), 2600)
+  })
+  if (window.SARA_PIX_URL) {
+    try {
+      const url = new URL(window.SARA_PIX_URL)
+      if (url.protocol === 'https:' && !url.username && !url.password) {
+        pix.href = url.href
+        pix.removeAttribute('aria-disabled')
+      }
+    } catch { /* Sem link válido, manter o aviso. */ }
   }
-})
+
+  const chapters = [...document.querySelectorAll('.nav a')].map(link => ({
+    link, section:document.querySelector(link.hash)
+  }))
+  let active, queued = false
+  function markChapter() {
+    queued = false
+    const current = chapters.filter(c => c.section.getBoundingClientRect().top <= Math.max(110,innerHeight * .28)).pop()
+    if (current === active) return
+    active?.link.removeAttribute('aria-current')
+    current?.link.setAttribute('aria-current','location')
+    active = current
+  }
+  function scheduleChapter() {
+    if (!queued) requestAnimationFrame(markChapter)
+    queued = true
+  }
+  addEventListener('scroll',scheduleChapter,{passive:true})
+  addEventListener('resize',scheduleChapter)
+  markChapter()
+
+  document.querySelectorAll('.copybtn').forEach(button => {
+    button.onclick = async () => {
+
+      const list = document.querySelector('#accounts')
+      const details = [...list.querySelectorAll('.bank-group')].map(group => [group.querySelector('.eyebrow').textContent,...[...group.querySelectorAll('.bank-row')].map(row => [...row.children].map(child => child.textContent).join(' — '))].join('\n')).join('\n\n')
+      try {
+        await navigator.clipboard.writeText(details)
+        button.textContent = t('✓ Dados copiados','✓ Copied')
+      } catch {
+        const range = document.createRange()
+        range.selectNodeContents(list)
+        getSelection().removeAllRanges()
+        getSelection().addRange(range)
+        button.textContent = t('Seleção pronta para copiar','Selection ready to copy')
+      }
+      setTimeout(() => button.textContent = t('Copiar dados bancários',english.copyBank), 2600)
+    }
+  })
+}
+
 const phoneInput = document.getElementById('phone')
 const country = document.getElementById('country')
 const hint = document.getElementById('phoneHint')
